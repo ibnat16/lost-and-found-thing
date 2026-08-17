@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "type": "Lost",
+      "name": "Black Wallet",
+      "category": "Personal",
+      "description": "Black leather wallet with student ID cards.",
+      "location": "Library",
+      "date": "2026-08-15",
+      "contact": "student@example.com",
+      "status": "Active",
+      "createdAt": "2026-08-15T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "type": "Found",
+      "name": "Blue Water Bottle",
+      "category": "Accessories",
+      "description": "Blue bottle found near the cafeteria.",
+      "location": "Cafeteria",
+      "date": "2026-08-16",
+      "contact": "finder@example.com",
+      "status": "Active",
+      "createdAt": "2026-08-16T11:00:00.000Z"
+    }
+  ],
+  "claims": [],
+  "nextItemId": 3,
+  "nextClaimId": 1
+}

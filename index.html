@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">CF</div>
+      <div>
+        <h2>CampusFind</h2>
+        <small>Lost & Found</small>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">📊 Dashboard</button>
+      <button class="nav-btn" data-page="report-lost">🔎 Report Lost</button>
+      <button class="nav-btn" data-page="report-found">📦 Report Found</button>
+      <button class="nav-btn" data-page="items">🗂️ Browse Items</button>
+      <button class="nav-btn" data-page="claims">🤝 Claims</button>
+      <button class="nav-btn" data-page="admin">⚙️ Admin Panel</button>
+    </nav>
+
+    <div class="side-footer">
+      <span>CampusFind v1.0</span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle">Find what was lost. Return what was found.</p>
+      </div>
+      <button class="primary" id="quick-report">+ Report Item</button>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="stats">
+        <div class="stat"><span>Lost Reports</span><strong id="lost-count">0</strong></div>
+        <div class="stat"><span>Found Reports</span><strong id="found-count">0</strong></div>
+        <div class="stat"><span>Claimed</span><strong id="claimed-count">0</strong></div>
+        <div class="stat"><span>Pending Claims</span><strong id="pending-count">0</strong></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Recent Reports</h2><button class="text-btn" data-page-link="items">View all</button></div>
+        <div id="recent-items" class="item-grid"></div>
+      </div>
+    </section>
+
+    <section id="report-lost" class="page">
+      <div class="panel form-panel">
+        <h2>Report a Lost Item</h2>
+        <p class="muted">Provide enough information so someone can identify and return your item.</p>
+        <form id="lost-form" data-type="Lost">
+          <div class="form-grid">
+            <label>Item Name<input name="name" required placeholder="e.g. Black Wallet"></label>
+            <label>Category<select name="category" required><option>Personal</option><option>Electronics</option><option>Documents</option><option>Accessories</option><option>Other</option></select></label>
+            <label>Location<input name="location" required placeholder="Where was it lost?"></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Contact Email<input name="contact" type="email" required placeholder="your@email.com"></label>
+          </div>
+          <label>Description<textarea name="description" required placeholder="Describe color, brand, identifying marks, etc."></textarea></label>
+          <button class="primary" type="submit">Submit Lost Report</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="report-found" class="page">
+      <div class="panel form-panel">
+        <h2>Report a Found Item</h2>
+        <p class="muted">Tell the owner where and when you found the item.</p>
+        <form id="found-form" data-type="Found">
+          <div class="form-grid">
+            <label>Item Name<input name="name" required placeholder="e.g. Blue Water Bottle"></label>
+            <label>Category<select name="category" required><option>Personal</option><option>Electronics</option><option>Documents</option><option>Accessories</option><option>Other</option></select></label>
+            <label>Location<input name="location" required placeholder="Where was it found?"></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Contact Email<input name="contact" type="email" required placeholder="your@email.com"></label>
+          </div>
+          <label>Description<textarea name="description" required placeholder="Describe the item and where you found it."></textarea></label>
+          <button class="primary" type="submit">Submit Found Report</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="items" class="page">
+      <div class="panel">
+        <div class="filters">
+          <input id="search" placeholder="🔍 Search items...">
+          <select id="type-filter"><option value="All">All Types</option><option value="Lost">Lost</option><option value="Found">Found</option></select>
+          <select id="category-filter"><option value="All">All Categories</option><option>Personal</option><option>Electronics</option><option>Documents</option><option>Accessories</option><option>Other</option></select>
+          <input id="location-filter" placeholder="Location">
+        </div>
+        <div id="all-items" class="item-grid"></div>
+      </div>
+    </section>
+
+    <section id="claims" class="page">
+      <div class="panel">
+        <h2>Claim Requests</h2>
+        <p class="muted">Track submitted claims and their current status.</p>
+        <div id="claims-list"></div>
+      </div>
+    </section>
+
+    <section id="admin" class="page">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Admin Panel</h2><p class="muted">Manage reports and claim requests.</p></div>
+          <button class="danger" id="reset-data">Reset Demo Data</button>
+        </div>
+        <h3>Reports</h3>
+        <div id="admin-items"></div>
+        <h3 class="section-gap">Claims</h3>
+        <div id="admin-claims"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="close-modal" class="close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
